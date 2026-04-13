@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCCOE Enterprise CMS</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 flex h-screen overflow-hidden">
+
+    <% if (user) { %>
+        <!-- Include Sidebar for Logged In Users -->
+        <%- include('sidebar') %>
+
+            <div class="flex flex-col flex-1 w-0 overflow-hidden md:ml-64">
+                <div class="relative z-10 flex-shrink-0 flex h-16 bg-white shadow border-b border-gray-200">
+                    <button type="button" onclick="toggleMobileSidebar()"
+                        class="px-4 border-r border-gray-200 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden">
+                        <span class="sr-only">Open sidebar</span>
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h7" />
+                        </svg>
+                    </button>
+
+                    <!-- Mobile Sidebar (Off-canvas) -->
+                    <div id="mobile-sidebar" class="fixed inset-0 flex z-40 hidden" role="dialog" aria-modal="true">
+                        <div class="fixed inset-0 bg-gray-600 bg-opacity-75 transition-opacity" aria-hidden="true"
+                            onclick="toggleMobileSidebar()"></div>
+
+                        <div class="relative flex-1 flex flex-col max-w-xs w-full bg-white transition ease-in-out duration-300 transform -translate-x-full"
+                            id="mobile-sidebar-panel">
+                            <div class="absolute top-0 right-0 -mr-12 pt-2">
+                                <button type="button" onclick="toggleMobileSidebar()"
+                                    class="ml-1 flex items-center justify-center h-10 w-10 rounded-full focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                                    <span class="sr-only">Close sidebar</span>
+                                    <svg class="h-6 w-6 text-white" stroke="currentColor" fill="none"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="flex-1 h-0 pt-5 pb-4 overflow-y-auto">
+                                <div class="flex-shrink-0 flex items-center px-4">
+                                    <span class="text-xl font-bold text-indigo-600 tracking-tight">PCCOE CMS</span>
+                                </div>
+                                <nav class="mt-5 px-2 space-y-1">
+                                    <a href="/dashboard"
+                                        class="group flex items-center px-2 py-2 text-base font-medium rounded-md text-gray-900 hover:bg-gray-50 hover:text-indigo-600">
+                                        Dashboard
+                                    </a>
+
+                                    <% if (user.role==='admin' ) { %>
+                                        <a href="/admin/users"
+                                            class="group flex items-center px-2 py-2 text-base font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Users</a>
+                                        <a href="/admin/categories"
+                                            class="group flex items-center px-2 py-2 text-base font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Categories</a>
+                                        <a href="/admin/departments"
+                                            class="group flex items-center px-2 py-2 text-base font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Departments</a>
+                                        <a href="/admin/settings"
+                                            class="group flex items-center px-2 py-2 text-base font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Settings</a>
+                                        <% } %>
+
+                                            <a href="/profile"
+                                                class="group flex items-center px-2 py-2 text-base font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Profile</a>
+                                            <a href="/auth/logout"
+                                                class="group flex items-center px-2 py-2 text-base font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Sign
+                                                out</a>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0 w-14" aria-hidden="true"></div>
+                    </div>
+
+                    <script>
+                        function toggleMobileSidebar() {
+                            const sidebar = document.getElementById('mobile-sidebar');
+                            const panel = document.getElementById('mobile-sidebar-panel');
+
+                            if (sidebar.classList.contains('hidden')) {
+                                sidebar.classList.remove('hidden');
+                                // Simple animation simulation
+                                setTimeout(() => panel.classList.remove('-translate-x-full'), 10);
+                            } else {
+                                panel.classList.add('-translate-x-full');
+                                setTimeout(() => sidebar.classList.add('hidden'), 300);
+                            }
+                        }
+                    </script>
+                    <div class="flex-1 px-4 flex justify-between">
+                        <div class="flex-1 flex">
+                            <!-- Search could go here -->
+                        </div>
+                        <div class="ml-4 flex items-center md:ml-6">
+                            <!-- Notification Bell -->
+                            <!-- Notification Bell -->
+                            <a href="/notifications"
+                                class="bg-white p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 relative">
+                                <span class="sr-only">View notifications</span>
+                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                                </svg>
+                                <% if (locals.unreadCount> 0) { %>
+                                    <span
+                                        class="absolute top-0 right-0 block h-2 w-2 rounded-full ring-2 ring-white bg-red-400"></span>
+                                    <% } %>
+                            </a>
+
+                            <!-- Profile dropdown -->
+                            <div class="ml-3 relative relative group">
+                                <div class="flex items-center space-x-2 cursor-pointer">
+                                    <span class="text-sm font-medium text-gray-700">
+                                        <%= user.name %>
+                                    </span>
+                                    <div
+                                        class="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
+                                        <%= user.name.charAt(0) %>
+                                    </div>
+                                </div>
+                                <div class="hidden group-hover:block absolute right-0 top-full pt-2 w-48 outline-none">
+                                    <div class="rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5">
+                                        <a href="/profile"
+                                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Your
+                                            Profile</a>
+                                        <a href="/auth/logout"
+                                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sign out</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <main class="flex-1 relative overflow-y-auto focus:outline-none p-6">
+                    <% } else { %>
+                        <!-- Layout for Non-Logged In Users (Landing, Login, Register) -->
+                        <div class="flex flex-col flex-1 w-full h-full overflow-y-auto">
+                            <nav class="bg-white shadow-sm border-b border-gray-100">
+                                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                                    <div class="flex justify-between h-16">
+                                        <div class="flex">
+                                            <div class="flex-shrink-0 flex items-center">
+                                                <span class="text-xl font-bold text-indigo-600 tracking-tight">PCCOE
+                                                    CMS</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center space-x-4">
+                                            <a href="/auth/login"
+                                                class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Login</a>
+                                            <a href="/auth/register"
+                                                class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors duration-150 ease-in-out">Register</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </nav>
+                            <main class="flex-grow">
+                                <% } %>

@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="px-4 py-5 sm:px-0">
+            <h1 class="text-2xl font-bold text-gray-900 mb-6">Manage Complaint Categories</h1>
+
+            <!-- Add New Category Form -->
+            <div class="bg-white shadow sm:rounded-lg mb-8">
+                <div class="px-4 py-5 sm:p-6">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">Add New Category</h3>
+                    <form action="/admin/categories/add" method="POST" class="mt-5 space-y-6">
+                        <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+                            <div class="sm:col-span-3">
+                                <label for="name" class="block text-sm font-medium text-gray-700">Category Name</label>
+                                <input type="text" name="name" id="name" required
+                                    class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                            </div>
+
+                            <div class="sm:col-span-3 flex items-center h-full pt-6">
+                                <div class="flex items-center">
+                                    <input id="allows_image" name="allows_image" type="checkbox" checked
+                                        class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                                    <label for="allows_image" class="ml-2 block text-sm text-gray-900">
+                                        Allow Image Attachments?
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-6">
+                                <label for="instructions" class="block text-sm font-medium text-gray-700">Instructions /
+                                    Policy (Shown to User)</label>
+                                <textarea id="instructions" name="instructions" rows="2"
+                                    class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border border-gray-300 rounded-md"
+                                    placeholder="e.g. Please upload photo proof..."></textarea>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit"
+                                class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                Add Category
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Existing Categories List -->
+            <div class="bg-white shadow overflow-hidden sm:rounded-md">
+                <ul role="list" class="divide-y divide-gray-200">
+                    <% categories.forEach(function(cat) { %>
+                        <li class="px-4 py-4 flex items-center justify-between sm:px-6">
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-lg font-bold text-gray-900 truncate">
+                                    <%= cat.name %>
+                                </h4>
+                                <div class="mt-1 flex flex-col sm:flex-row sm:flex-wrap sm:mt-0 sm:space-x-6">
+                                    <div class="mt-2 flex items-center text-sm text-gray-500">
+                                        <svg class="flex-shrink-0 mr-1.5 h-5 w-5 <%= cat.allows_image ? 'text-green-500' : 'text-gray-400' %>"
+                                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        <%= cat.allows_image ? 'Image Allowed' : 'No Images' %>
+                                    </div>
+                                    <div class="mt-2 flex items-center text-sm text-gray-500">
+                                        <span class="truncate">
+                                            <%= cat.instructions %>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ml-5 flex-shrink-0">
+                                <form action="/admin/categories/delete" method="POST"
+                                    onsubmit="return confirm('Are you sure?');">
+                                    <input type="hidden" name="id" value="<%= cat.id %>">
+                                    <button type="submit"
+                                        class="text-red-600 hover:text-red-900 font-medium text-sm">Delete</button>
+                                </form>
+                            </div>
+                        </li>
+                        <% }); %>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

@@ -1,0 +1,16 @@
+
+> pccoe-cms@1.0.0 start
+> node server.js
+
+Server running on http://localhost:3000
+Connected to the SQLite database.
+[Email Debug] Testing Custom Settings: Host=smtp.gmail.com
+[Email Debug] SMTP Verification Failed: Error: connect ETIMEDOUT 74.125.68.109:587
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16) {
+  errno: -60,
+  code: 'ESOCKET',
+  syscall: 'connect',
+  address: '74.125.68.109',
+  port: 587,
+  command: 'CONN'
+}

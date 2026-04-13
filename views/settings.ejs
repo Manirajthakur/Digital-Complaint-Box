@@ -1,0 +1,74 @@
+<%- include('partials/header') %>
+
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="bg-white shadow sm:rounded-lg">
+            <div class="px-4 py-5 sm:p-6">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">System Settings</h3>
+                <div class="mt-2 text-sm text-gray-500">
+                    <p>Configure Email SMTP Server settings for notifications.</p>
+                </div>
+
+                <form action="/admin/settings" method="POST" class="mt-5 space-y-6">
+                    <div class="grid grid-cols-6 gap-6">
+                        <div class="col-span-6 sm:col-span-3">
+                            <label for="smtp_host" class="block text-sm font-medium text-gray-700">SMTP Host</label>
+                            <input type="text" name="smtp_host" id="smtp_host" value="<%= settings.smtp_host || '' %>"
+                                class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                            <label for="smtp_port" class="block text-sm font-medium text-gray-700">SMTP Port</label>
+                            <input type="number" name="smtp_port" id="smtp_port" value="<%= settings.smtp_port || '' %>"
+                                class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                            <label for="smtp_user" class="block text-sm font-medium text-gray-700">SMTP
+                                User/Email</label>
+                            <input type="text" name="smtp_user" id="smtp_user" value="<%= settings.smtp_user || '' %>"
+                                class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                            <label for="smtp_pass" class="block text-sm font-medium text-gray-700">SMTP Password</label>
+                            <input type="password" name="smtp_pass" id="smtp_pass"
+                                value="<%= settings.smtp_pass || '' %>"
+                                class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                        </div>
+                        <div class="col-span-6 sm:col-span-4">
+                            <label for="smtp_from" class="block text-sm font-medium text-gray-700">From Email
+                                Address</label>
+                            <input type="text" name="smtp_from" id="smtp_from" value="<%= settings.smtp_from || '' %>"
+                                class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <button type="submit" formaction="/admin/settings/test"
+                            class="bg-gray-600 border border-transparent rounded-md shadow-sm py-2 px-4 inline-flex justify-center text-sm font-medium text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+                            Test Connection
+                        </button>
+
+                        <button type="submit"
+                            class="bg-indigo-600 border border-transparent rounded-md shadow-sm py-2 px-4 inline-flex justify-center text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Save Settings
+                        </button>
+                    </div>
+                </form>
+
+                <% if (locals.testResult) { %>
+                    <div
+                        class="mt-4 p-4 rounded-md <%= testResult.success ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700' %>">
+                        <p class="font-bold">
+                            <%= testResult.success ? 'Success:' : 'Error:' %>
+                        </p>
+                        <p>
+                            <%= testResult.message %>
+                        </p>
+                    </div>
+                    <% } %>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

@@ -1,0 +1,235 @@
+<%- include('partials/header') %>
+
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+
+        <% if (stats) { %>
+            <!-- Top Stats Cards -->
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-3 mb-6">
+                <div class="bg-white overflow-hidden shadow rounded-lg">
+                    <div class="px-4 py-5 sm:p-6">
+                        <dt class="text-sm font-medium text-gray-500 truncate">Total Complaints</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-gray-900">
+                            <%= stats.total %>
+                        </dd>
+                    </div>
+                </div>
+                <div class="bg-white overflow-hidden shadow rounded-lg">
+                    <div class="px-4 py-5 sm:p-6">
+                        <dt class="text-sm font-medium text-gray-500 truncate">Pending</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-gray-900">
+                            <%= stats.pending || 0 %>
+                        </dd>
+                    </div>
+                </div>
+                <div class="bg-white overflow-hidden shadow rounded-lg">
+                    <div class="px-4 py-5 sm:p-6">
+                        <dt class="text-sm font-medium text-gray-500 truncate">Resolved</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-gray-900">
+                            <%= stats.resolved || 0 %>
+                        </dd>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="bg-white shadow rounded-lg p-4 mb-6">
+                <form action="/dashboard" method="GET" class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+                    <!-- Status -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Status</label>
+                        <select name="status"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                            <option value="All">All Statuses</option>
+                            <option value="Submitted" <%=(filters && filters.status==='Submitted' ) ? 'selected' : '' %>
+                                >Submitted</option>
+                            <option value="In Progress" <%=(filters && filters.status==='In Progress' ) ? 'selected'
+                                : '' %>>In Progress</option>
+                            <option value="Resolved" <%=(filters && filters.status==='Resolved' ) ? 'selected' : '' %>
+                                >Resolved</option>
+                        </select>
+                    </div>
+
+                    <!-- Category -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Category</label>
+                        <select name="category"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                            <option value="All">All Categories</option>
+                            <% if (typeof categories !=='undefined' ) { %>
+                                <% categories.forEach(function(c) { %>
+                                    <option value="<%= c.name %>" <%=(filters && filters.category===c.name) ? 'selected'
+                                        : '' %>><%= c.name %>
+                                    </option>
+                                    <% }); %>
+                                        <% } %>
+                        </select>
+                    </div>
+
+                    <!-- Priority -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Priority</label>
+                        <select name="priority"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                            <option value="All">All Priorities</option>
+                            <option value="High" <%=(filters && filters.priority==='High' ) ? 'selected' : '' %>>High
+                            </option>
+                            <option value="Medium" <%=(filters && filters.priority==='Medium' ) ? 'selected' : '' %>
+                                >Medium</option>
+                            <option value="Low" <%=(filters && filters.priority==='Low' ) ? 'selected' : '' %>>Low
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex space-x-2">
+                        <button type="submit"
+                            class="w-full bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 text-sm font-medium">Filter</button>
+                        <a href="/dashboard"
+                            class="w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-200 text-center text-sm font-medium">Reset</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Charts Section (Admin Only) -->
+            <% if (user.role==='admin' && stats.byCategory) { %>
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white shadow rounded-lg p-4">
+                        <h3 class="text-lg font-bold text-gray-700 mb-4">Complaints by Category</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    <div class="bg-white shadow rounded-lg p-4">
+                        <h3 class="text-lg font-bold text-gray-700 mb-4">Recent Trend (Last 7 Days)</h3>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const ctxCat = document.getElementById('categoryChart').getContext('2d');
+                        const catData = <% - JSON.stringify(stats.byCategory) %>;
+                        const trendData = <% - JSON.stringify(stats.trend) %>;
+                        new Chart(ctxTrend, {
+                            type: 'line',
+                            data: {
+                                labels: trendData.map(d => d.date).reverse(),
+                                datasets: [{
+                                    label: 'New Complaints',
+                                    data: trendData.map(d => d.count).reverse(),
+                                    borderColor: '#4F46E5',
+                                    tension: 0.3
+                                }]
+                            }
+                        });
+                    });
+                </script>
+                <% } %>
+                    <% } %>
+
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-xl font-bold text-gray-800">
+                                <%= (user.role==='admin' ) ? 'All Complaints' : 'My Complaints' %>
+                            </h2>
+                            <a href="/complaints/new"
+                                class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700">
+                                New Complaint
+                            </a>
+                        </div>
+
+                        <!-- Complaints Table -->
+                        <div class="flex flex-col">
+                            <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+                                <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
+                                    <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
+                                        <table class="min-w-full divide-y divide-gray-200">
+                                            <thead class="bg-gray-50">
+                                                <tr>
+                                                    <th scope="col"
+                                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        ID</th>
+                                                    <th scope="col"
+                                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        Subject</th>
+                                                    <th scope="col"
+                                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        Status</th>
+                                                    <th scope="col"
+                                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        Priority</th>
+                                                    <th scope="col"
+                                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        Date</th>
+                                                    <% if (['admin', 'staff' , 'hod' ].includes(user.role)) { %>
+                                                        <th scope="col"
+                                                            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                            Actions</th>
+                                                        <% } %>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="bg-white divide-y divide-gray-200">
+                                                <% if (complaints.length===0) { %>
+                                                    <tr>
+                                                        <td colspan="6"
+                                                            class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                                                            No complaints found.</td>
+                                                    </tr>
+                                                    <% } else { %>
+                                                        <% complaints.forEach(function(c) { %>
+                                                            <tr>
+                                                                <td
+                                                                    class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                                                    #<%= c.id %>
+                                                                </td>
+                                                                <td class="px-6 py-4 font-medium text-gray-900">
+                                                                    <a href="/complaints/<%= c.id %>"
+                                                                        class="hover:text-indigo-600 block">
+                                                                        <div class="text-sm font-medium text-gray-900">
+                                                                            <%= c.title || c.category %>
+                                                                        </div>
+                                                                        <div class="text-xs text-gray-500">
+                                                                            <%= c.sub_category %>
+                                                                        </div>
+                                                                        <%= c.sub_category %>
+                                    </div>
+                                    </a>
+                                    <% if (user.role==='admin' ) { %>
+                                        <div class="text-xs text-gray-400 mt-1">By:
+                                            <% if (c.is_anonymous===1 && c.user_id !==user.id) { %>
+                                                Anonymous (#<%= c.user_id %>)
+                                                    <% } else { %>
+                                                        <%= c.user_name || 'Unknown' %>
+                                                            <% } %>
+                                        </div>
+                                        <% } %>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span
+                                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                            <%= c.status === 'Resolved' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
+                                                    <%= c.status %>
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                                <%= c.priority %>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                                <%= new Date(c.created_at).toLocaleDateString() %>
+                                            </td>
+
+                                            <% if (['admin', 'staff' , 'hod' ].includes(user.role)) { %>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                    <a href="/complaints/<%= c.id %>"
+                                                        class="text-indigo-600 hover:text-indigo-900">Manage</a>
+                                                </td>
+                                                <% } %>
+                                                    </tr>
+                                                    <% }); %>
+                                                        <% } %>
+                                                            </tbody>
+                                                            </table>
+                                </div>
+                            </div>
+                        </div>
+    </div>
+    </div>
+
+    <%- include('partials/footer') %>

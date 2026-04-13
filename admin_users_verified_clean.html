@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCCOE Enterprise CMS</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 flex h-screen overflow-hidden">
+
+    
+        <!-- Include Sidebar for Logged In Users -->
+        <div class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-gray-200 bg-white">
+    <!-- Sidebar component, swap this element with another sidebar if you like -->
+    <div class="flex flex-col flex-grow pt-5 pb-4 overflow-y-auto">
+        <div class="flex items-center flex-shrink-0 px-4">
+            <span class="text-xl font-bold text-indigo-600 tracking-tight">PCCOE CMS</span>
+        </div>
+        <div class="mt-5 flex-1 flex flex-col">
+            <nav class="flex-1 px-2 space-y-1">
+                <a href="/dashboard"
+                    class="group flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-900 hover:bg-gray-50 hover:text-indigo-600">
+                    <!-- Icon -->
+                    <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                    Dashboard
+                </a>
+
+                
+                    <a href="/admin/users"
+                        class="group flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-indigo-600">
+                        <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        Users
+                    </a>
+
+                    <a href="/admin/categories"
+                        class="group flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-indigo-600">
+                        <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                        Categories
+                    </a>
+
+                    <a href="/admin/departments"
+                        class="group flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-indigo-600">
+                        <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                        Departments
+                    </a>
+
+                    <a href="/admin/settings"
+                        class="group flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-indigo-600">
+                        <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        Settings
+                    </a>
+                    
+            </nav>
+        </div>
+    </div>
+</div>
+
+            <div class="flex flex-col flex-1 w-0 overflow-hidden md:ml-64">
+                <div class="relative z-10 flex-shrink-0 flex h-16 bg-white shadow border-b border-gray-200">
+                    <button type="button"
+                        class="px-4 border-r border-gray-200 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden">
+                        <span class="sr-only">Open sidebar</span>
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h7" />
+                        </svg>
+                    </button>
+                    <div class="flex-1 px-4 flex justify-between">
+                        <div class="flex-1 flex">
+                            <!-- Search could go here -->
+                        </div>
+                        <div class="ml-4 flex items-center md:ml-6">
+                            <!-- Notification Bell -->
+                            <!-- Notification Bell -->
+                            <a href="/notifications"
+                                class="bg-white p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 relative">
+                                <span class="sr-only">View notifications</span>
+                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                                </svg>
+                                
+                            </a>
+
+                            <!-- Profile dropdown -->
+                            <div class="ml-3 relative relative group">
+                                <div class="flex items-center space-x-2 cursor-pointer">
+                                    <span class="text-sm font-medium text-gray-700">
+                                        System Admin
+                                    </span>
+                                    <div
+                                        class="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
+                                        S
+                                    </div>
+                                </div>
+                                <div class="hidden group-hover:block absolute right-0 top-full pt-2 w-48 outline-none">
+                                    <div class="rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5">
+                                        <a href="/profile"
+                                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Your
+                                            Profile</a>
+                                        <a href="/auth/logout"
+                                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sign out</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <main class="flex-1 relative overflow-y-auto focus:outline-none p-6">
+                    
+
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="mb-8 bg-white shadow sm:rounded-lg p-6">
+            <h3 class="text-lg font-medium leading-6 text-gray-900 mb-4">Bulk Student Upload</h3>
+            <form action="/admin/bulk-upload" method="POST" enctype="multipart/form-data"
+                class="flex items-end space-x-4">
+                <div class="w-full">
+                    <label class="block text-sm font-medium text-gray-700">Upload CSV</label>
+                    <input type="file" name="csv_file" accept=".csv"
+                        class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+                        required>
+                </div>
+                <button type="submit"
+                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">Upload</button>
+                <a href="/templates/user_upload_template.csv" download
+                    class="ml-4 text-sm text-indigo-600 hover:text-indigo-900 underline">Download Template</a>
+            </form>
+        </div>
+
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Manage Users</h2>
+        <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name/Email</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">
+                                    TestUser
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    test_user_1768847205@example.com
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                    guest
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                    bg-green-100 text-green-800">
+                                    active
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                <div class="flex items-center space-x-2">
+                                    <!-- Edit Button -->
+                                    <button onclick="openEditModal(this)" data-id="13"
+                                        data-name="TestUser" data-department=""
+                                        data-year="" data-role="guest"
+                                        class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 px-3 py-1 rounded text-xs">Edit</button>
+
+                                    <!-- Reset Password -->
+                                    <form action="/admin/reset-user-password" method="POST"
+                                        onsubmit="return confirm('Are you sure? This will generate a new password and email it to the user.');"
+                                        class="inline">
+                                        <input type="hidden" name="user_id" value="13">
+                                        <button type="submit"
+                                            class="text-orange-600 hover:text-orange-900 bg-orange-50 px-3 py-1 rounded text-xs">Reset
+                                            Pass</button>
+                                    </form>
+
+                                    <!-- Block/Unblock -->
+                                    
+                                        <form action="/admin/users/block" method="POST"
+                                            onsubmit="return confirm('Block this user?');" class="inline">
+                                            <input type="hidden" name="user_id" value="13">
+                                            <button type="submit"
+                                                class="text-red-600 hover:text-red-900 bg-red-50 px-3 py-1 rounded text-xs">Block</button>
+                                        </form>
+                                        
+
+                                                <!-- Delete -->
+                                                <form action="/admin/users/delete" method="POST"
+                                                    onsubmit="return confirm('Permanently delete this user and all their data?');"
+                                                    class="inline">
+                                                    <input type="hidden" name="user_id" value="13">
+                                                    <button type="submit"
+                                                        class="text-gray-600 hover:text-gray-900 text-xs">Delete</button>
+                                                </form>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">
+                                    TestUser
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    test_user_1768847165@example.com
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                    guest
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                    bg-green-100 text-green-800">
+                                    active
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                <div class="flex items-center space-x-2">
+                                    <!-- Edit Button -->
+                                    <button onclick="openEditModal(this)" data-id="12"
+                                        data-name="TestUser" data-department=""
+                                        data-year="" data-role="guest"
+                                        class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 px-3 py-1 rounded text-xs">Edit</button>
+
+                                    <!-- Reset Password -->
+                                    <form action="/admin/reset-user-password" method="POST"
+                                        onsubmit="return confirm('Are you sure? This will generate a new password and email it to the user.');"
+                                        class="inline">
+                                        <input type="hidden" name="user_id" value="12">
+                                        <button type="submit"
+                                            class="text-orange-600 hover:text-orange-900 bg-orange-50 px-3 py-1 rounded text-xs">Reset
+                                            Pass</button>
+                                    </form>
+
+                                    <!-- Block/Unblock -->
+                                    
+                                        <form action="/admin/users/block" method="POST"
+                                            onsubmit="return confirm('Block this user?');" class="inline">
+                                            <input type="hidden" name="user_id" value="12">
+                                            <button type="submit"
+                                                class="text-red-600 hover:text-red-900 bg-red-50 px-3 py-1 rounded text-xs">Block</button>
+                                        </form>
+                                        
+
+                                                <!-- Delete -->
+                                                <form action="/admin/users/delete" method="POST"
+                                                    onsubmit="return confirm('Permanently delete this user and all their data?');"
+                                                    class="inline">
+                                                    <input type="hidden" name="user_id" value="12">
+                                                    <button type="submit"
+                                                        class="text-gray-600 hover:text-gray-900 text-xs">Delete</button>
+                                                </form>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">
+                                    TestUser
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    test_user_1768847123@example.com
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                    guest
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                    bg-green-100 text-green-800">
+                                    active
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                <div class="flex items-center space-x-2">
+                                    <!-- Edit Button -->
+                                    <button onclick="openEditModal(this)" data-id="11"
+                                        data-name="TestUser" data-department=""
+                                        data-year="" data-role="guest"
+                                        class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 px-3 py-1 rounded text-xs">Edit</button>
+
+                                    <!-- Reset Password -->
+                                    <form action="/admin/reset-user-password" method="POST"
+                                        onsubmit="return confirm('Are you sure? This will generate a new password and email it to the user.');"
+                                        class="inline">
+                                        <input type="hidden" name="user_id" value="11">
+                                        <button type="submit"
+                                            class="text-orange-600 hover:text-orange-900 bg-orange-50 px-3 py-1 rounded text-xs">Reset
+                                            Pass</button>
+                                    </form>
+
+                                    <!-- Block/Unblock -->
+                                    
+                                        <form action="/admin/users/block" method="POST"
+                                            onsubmit="return confirm('Block this user?');" class="inline">
+                                            <input type="hidden" name="user_id" value="11">
+                                            <button type="submit"
+                                                class="text-red-600 hover:text-red-900 bg-red-50 px-3 py-1 rounded text-xs">Block</button>
+                                        </form>
+                                        
+
+                                                <!-- Delete -->
+                                                <form action="/admin/users/delete" method="POST"
+                                                    onsubmit="return confirm('Permanently delete this user and all their data?');"
+                                                    class="inline">
+                                                    <input type="hidden" name="user_id" value="11">
+                                                    <button type="submit"
+                                                        class="text-gray-600 hover:text-gray-900 text-xs">Delete</button>
+                                                </form>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">
+                                    Najrudin
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    NAJRUDINAN100@GMAIL.COM
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                    guest
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                    bg-green-100 text-green-800">
+                                    active
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                <div class="flex items-center space-x-2">
+                                    <!-- Edit Button -->
+                                    <button onclick="openEditModal(this)" data-id="10"
+                                        data-name="Najrudin" data-department="Computer Engineering"
+                                        data-year="" data-role="guest"
+                                        class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 px-3 py-1 rounded text-xs">Edit</button>
+
+                                    <!-- Reset Password -->
+                                    <form action="/admin/reset-user-password" method="POST"
+                                        onsubmit="return confirm('Are you sure? This will generate a new password and email it to the user.');"
+                                        class="inline">
+                                        <input type="hidden" name="user_id" value="10">
+                                        <button type="submit"
+                                            class="text-orange-600 hover:text-orange-900 bg-orange-50 px-3 py-1 rounded text-xs">Reset
+                                            Pass</button>
+                                    </form>
+
+                                    <!-- Block/Unblock -->
+                                    
+                                        <form action="/admin/users/block" method="POST"
+                                            onsubmit="return confirm('Block this user?');" class="inline">
+                                            <input type="hidden" name="user_id" value="10">
+                                            <button type="submit"
+                                                class="text-red-600 hover:text-red-900 bg-red-50 px-3 py-1 rounded text-xs">Block</button>
+                                        </form>
+                                        
+
+                                                <!-- Delete -->
+                                                <form action="/admin/users/delete" method="POST"
+                                                    onsubmit="return confirm('Permanently delete this user and all their data?');"
+                                                    class="inline">
+                                                    <input type="hidden" name="user_id" value="10">
+                                                    <button type="submit"
+                                                        class="text-gray-600 hover:text-gray-900 text-xs">Delete</button>
+                                                </form>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">
+                                    Maniraj
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    maniraj.thakur24@pccoepune.org
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                    admin
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                    bg-green-100 text-green-800">
+                                    active
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                <div class="flex items-center space-x-2">
+                                    <!-- Edit Button -->
+                                    <button onclick="openEditModal(this)" data-id="9"
+                                        data-name="Maniraj" data-department="CS"
+                                        data-year="SY" data-role="admin"
+                                        class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 px-3 py-1 rounded text-xs">Edit</button>
+
+                                    <!-- Reset Password -->
+                                    <form action="/admin/reset-user-password" method="POST"
+                                        onsubmit="return confirm('Are you sure? This will generate a new password and email it to the user.');"
+                                        class="inline">
+                                        <input type="hidden" name="user_id" value="9">
+                                        <button type="submit"
+                                            class="text-orange-600 hover:text-orange-900 bg-orange-50 px-3 py-1 rounded text-xs">Reset
+                                            Pass</button>
+                                    </form>
+
+                                    <!-- Block/Unblock -->
+                                    
+                                        <form action="/admin/users/block" method="POST"
+                                            onsubmit="return confirm('Block this user?');" class="inline">
+                                            <input type="hidden" name="user_id" value="9">
+                                            <button type="submit"
+                                                class="text-red-600 hover:text-red-900 bg-red-50 px-3 py-1 rounded text-xs">Block</button>
+                                        </form>
+                                        
+
+                                                <!-- Delete -->
+                                                <form action="/admin/users/delete" method="POST"
+                                                    onsubmit="return confirm('Permanently delete this user and all their data?');"
+                                                    class="inline">
+                                                    <input type="hidden" name="user_id" value="9">
+                                                    <button type="submit"
+                                                        class="text-gray-600 hover:text-gray-900 text-xs">Delete</button>
+                                                </form>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">
+                                    maniraj thakur
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    manirajthakur9@gmail.com
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                    student
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                    bg-green-100 text-green-800">
+                                    active
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                <div class="flex items-center space-x-2">
+                                    <!-- Edit Button -->
+                                    <button onclick="openEditModal(this)" data-id="5"
+                                        data-name="maniraj thakur" data-department=""
+                                        data-year="" data-role="student"
+                                        class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 px-3 py-1 rounded text-xs">Edit</button>
+
+                                    <!-- Reset Password -->
+                                    <form action="/admin/reset-user-password" method="POST"
+                                        onsubmit="return confirm('Are you sure? This will generate a new password and email it to the user.');"
+                                        class="inline">
+                                        <input type="hidden" name="user_id" value="5">
+                                        <button type="submit"
+                                            class="text-orange-600 hover:text-orange-900 bg-orange-50 px-3 py-1 rounded text-xs">Reset
+                                            Pass</button>
+                                    </form>
+
+                                    <!-- Block/Unblock -->
+                                    
+                                        <form action="/admin/users/block" method="POST"
+                                            onsubmit="return confirm('Block this user?');" class="inline">
+                                            <input type="hidden" name="user_id" value="5">
+                                            <button type="submit"
+                                                class="text-red-600 hover:text-red-900 bg-red-50 px-3 py-1 rounded text-xs">Block</button>
+                                        </form>
+                                        
+
+                                                <!-- Delete -->
+                                                <form action="/admin/users/delete" method="POST"
+                                                    onsubmit="return confirm('Permanently delete this user and all their data?');"
+                                                    class="inline">
+                                                    <input type="hidden" name="user_id" value="5">
+                                                    <button type="submit"
+                                                        class="text-gray-600 hover:text-gray-900 text-xs">Delete</button>
+                                                </form>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">
+                                    System Admin
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    admin@pccoe.edu.in
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                    admin
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                    bg-green-100 text-green-800">
+                                    active
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                <div class="flex items-center space-x-2">
+                                    <!-- Edit Button -->
+                                    <button onclick="openEditModal(this)" data-id="1"
+                                        data-name="System Admin" data-department=""
+                                        data-year="" data-role="admin"
+                                        class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 px-3 py-1 rounded text-xs">Edit</button>
+
+                                    <!-- Reset Password -->
+                                    <form action="/admin/reset-user-password" method="POST"
+                                        onsubmit="return confirm('Are you sure? This will generate a new password and email it to the user.');"
+                                        class="inline">
+                                        <input type="hidden" name="user_id" value="1">
+                                        <button type="submit"
+                                            class="text-orange-600 hover:text-orange-900 bg-orange-50 px-3 py-1 rounded text-xs">Reset
+                                            Pass</button>
+                                    </form>
+
+                                    <!-- Block/Unblock -->
+                                    
+                                        <form action="/admin/users/block" method="POST"
+                                            onsubmit="return confirm('Block this user?');" class="inline">
+                                            <input type="hidden" name="user_id" value="1">
+                                            <button type="submit"
+                                                class="text-red-600 hover:text-red-900 bg-red-50 px-3 py-1 rounded text-xs">Block</button>
+                                        </form>
+                                        
+
+                                                <!-- Delete -->
+                                                <form action="/admin/users/delete" method="POST"
+                                                    onsubmit="return confirm('Permanently delete this user and all their data?');"
+                                                    class="inline">
+                                                    <input type="hidden" name="user_id" value="1">
+                                                    <button type="submit"
+                                                        class="text-gray-600 hover:text-gray-900 text-xs">Delete</button>
+                                                </form>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editUserModal" class="fixed z-10 inset-0 overflow-y-auto hidden" aria-labelledby="modal-title"
+        role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div
+                class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <form action="/admin/users/update-details" method="POST">
+                    <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">Edit User Details</h3>
+                        <div class="mt-4 grid grid-cols-1 gap-y-4">
+                            <input type="hidden" name="user_id" id="edit_user_id">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Name</label>
+                                <input type="text" name="name" id="edit_name" required
+                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Department</label>
+                                <select name="department" id="edit_dept"
+                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                                    <option value="">Select Department</option>
+                                    
+                                        <option value="Admin Office">
+                                            Admin Office
+                                        </option>
+                                        
+                                        <option value="Canteen">
+                                            Canteen
+                                        </option>
+                                        
+                                        <option value="Civil">
+                                            Civil
+                                        </option>
+                                        
+                                        <option value="Computer Engineering">
+                                            Computer Engineering
+                                        </option>
+                                        
+                                        <option value="E&amp;TC">
+                                            E&amp;TC
+                                        </option>
+                                        
+                                        <option value="Hostel">
+                                            Hostel
+                                        </option>
+                                        
+                                        <option value="IT">
+                                            IT
+                                        </option>
+                                        
+                                        <option value="Library">
+                                            Library
+                                        </option>
+                                        
+                                        <option value="Mechanical">
+                                            Mechanical
+                                        </option>
+                                        
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Year</label>
+                                <input type="number" name="year" id="edit_year"
+                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Role</label>
+                                <select name="role" id="edit_role"
+                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                                    <option value="guest">Guest</option>
+                                    <option value="student">Student</option>
+                                    <option value="staff">Staff</option>
+                                    <option value="hod">HOD</option>
+                                    <option value="faculty">Faculty</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                        <button type="submit"
+                            class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm">Save
+                            Changes</button>
+                        <button type="button" onclick="closeEditModal()"
+                            class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Permissions Modal -->
+    <div id="permModal" class="fixed z-10 inset-0 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+            <div
+                class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <form action="/admin/users/permissions" method="POST">
+                    <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Manage Permissions: <span
+                                id="perm_user_name"></span></h3>
+                        <input type="hidden" name="user_id" id="perm_user_id">
+
+                        <div class="mt-4 max-h-60 overflow-y-auto">
+                            <h4 class="font-bold text-sm text-gray-700 mb-2">Departments</h4>
+                            <div class="grid grid-cols-2 gap-2 mb-4">
+                                
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="department:Admin Office"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Admin Office
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="department:Canteen"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Canteen
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="department:Civil"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Civil
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="department:Computer Engineering"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Computer Engineering
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="department:E&amp;TC"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            E&amp;TC
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="department:Hostel"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Hostel
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="department:IT"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            IT
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="department:Library"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Library
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="department:Mechanical"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Mechanical
+                                        </span>
+                                    </label>
+                                    
+                            </div>
+
+                            <h4 class="font-bold text-sm text-gray-700 mb-2">Complaint Categories</h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="category:Admin Query"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Admin Query
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="category:Canteen Quality"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Canteen Quality
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="category:Exam Grievance"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Exam Grievance
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="category:Infrastructure"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Infrastructure
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="category:Mess"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Mess
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="category:Wi-Fi Issue"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            Wi-Fi Issue
+                                        </span>
+                                    </label>
+                                    
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                        <button type="submit"
+                            class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm">Save
+                            Permissions</button>
+                        <button type="button" onclick="closePermModal()"
+                            class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const userPermissionsMap = ;
+
+        function openEditModal(btn) {
+            const id = btn.dataset.id;
+            const name = btn.dataset.name;
+            const dept = btn.dataset.department;
+            const year = btn.dataset.year;
+            const role = btn.dataset.role;
+
+            document.getElementById('edit_user_id').value = id;
+            document.getElementById('edit_name').value = name;
+            document.getElementById('edit_dept').value = dept;
+            document.getElementById('edit_year').value = year;
+            document.getElementById('edit_role').value = role;
+            document.getElementById('editUserModal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editUserModal').classList.add('hidden');
+        }
+
+        function openPermissionModal(userId, userName) {
+            document.getElementById('perm_user_id').value = userId;
+            document.getElementById('perm_user_name').innerText = userName;
+
+            // Clear all checkboxes
+            document.querySelectorAll('.perm-checkbox').forEach(cb => cb.checked = false);
+
+            // Check existing permissions
+            const perms = userPermissionsMap[userId] || [];
+            perms.forEach(p => {
+                const cb = document.querySelector(`.perm-checkbox[value="${p}"]`);
+                if (cb) cb.checked = true;
+            });
+
+            document.getElementById('permModal').classList.remove('hidden');
+        }
+
+        function closePermModal() {
+            document.getElementById('permModal').classList.add('hidden');
+        }
+    </script>
+
+    </main>
+</div> <!-- End flex-col -->
+
+
+
+        </body>
+
+        </html>

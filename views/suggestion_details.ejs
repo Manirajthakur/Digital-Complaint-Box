@@ -1,0 +1,153 @@
+<%- include('partials/header') %>
+
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+            <div class="px-4 py-5 sm:px-6 flex justify-between items-center">
+                <div>
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">Suggestion #<%= suggestion.id %>
+                            <% if(suggestion.title) { %>
+                                - <%= suggestion.title %>
+                                    <% } %>
+                    </h3>
+                    <p class="mt-1 max-w-2xl text-sm text-gray-500">
+                        <%= suggestion.category %> > <%= suggestion.sub_category %>
+                    </p>
+                </div>
+                <div>
+                    <span
+                        class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                    <%= suggestion.status === 'Resolved' || suggestion.status === 'Implemented' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
+                        <%= suggestion.status %>
+                    </span>
+                </div>
+            </div>
+            <div class="border-t border-gray-200">
+                <dl>
+                    <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                        <dt class="text-sm font-medium text-gray-500">Full Name</dt>
+                        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                            <%= suggestion.user_name %> (<%= suggestion.user_email %>)
+                        </dd>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                        <dt class="text-sm font-medium text-gray-500">Description</dt>
+                        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2 whitespace-pre-line">
+                            <%= suggestion.description %>
+                        </dd>
+                    </div>
+                    <% if (suggestion.attachment_path) { %>
+                        <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                            <dt class="text-sm font-medium text-gray-500">Attachment</dt>
+                            <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                                <a href="<%= suggestion.attachment_path %>" target="_blank"
+                                    class="text-indigo-600 hover:text-indigo-900 font-medium">
+                                    View Attachment
+                                </a>
+                            </dd>
+                        </div>
+                        <% } %>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline & Comments -->
+    <div class="mt-8">
+        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Discussion Timeline</h3>
+        <div class="flow-root">
+            <ul role="list" class="-mb-8">
+                <% if (typeof comments !=='undefined' && comments.length> 0) { %>
+                    <% comments.forEach((comment, index)=> { %>
+                        <li>
+                            <div class="relative pb-8">
+                                <% if (index !==comments.length - 1) { %>
+                                    <span class="absolute top-4 left-4 -ml-px h-full w-0.5 bg-gray-200"
+                                        aria-hidden="true"></span>
+                                    <% } %>
+                                        <div class="relative flex space-x-3">
+                                            <div>
+                                                <span
+                                                    class="h-8 w-8 rounded-full bg-indigo-500 flex items-center justify-center ring-8 ring-white">
+                                                    <span class="text-white text-xs font-bold">
+                                                        <%= comment.user_name.charAt(0) %>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                            <div class="min-w-0 flex-1 pt-1.5 flex justify-between space-x-4">
+                                                <div>
+                                                    <p class="text-sm text-gray-500"><span
+                                                            class="font-medium text-gray-900">
+                                                            <%= comment.user_name %>
+                                                        </span> commented</p>
+                                                </div>
+                                                <div class="text-right text-sm whitespace-nowrap text-gray-500">
+                                                    <time datetime="<%= comment.created_at %>">
+                                                        <%= new Date(comment.created_at).toLocaleString() %>
+                                                    </time>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="ml-12 mt-1 px-4 py-2 bg-white rounded shadow-sm border border-gray-100 text-sm text-gray-700">
+                                            <%= comment.text %>
+                                        </div>
+                            </div>
+                        </li>
+                        <% }); %>
+                            <% } else { %>
+                                <p class="text-gray-500 text-sm mb-4 italic">No comments available.</p>
+                                <% } %>
+            </ul>
+        </div>
+
+        <!-- Add Comment Form -->
+        <% if (suggestion.status !=='Implemented' && suggestion.status !=='Rejected' ) { %>
+            <div class="mt-6 bg-white shadow sm:rounded-lg p-4">
+                <form action="/interactions/suggestion-comments" method="POST">
+                    <input type="hidden" name="suggestion_id" value="<%= suggestion.id %>">
+                    <div>
+                        <label for="text" class="block text-sm font-medium text-gray-700 sr-only">Add a note</label>
+                        <textarea rows="3" name="text" id="text"
+                            class="shadow-sm block w-full focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm border border-gray-300 rounded-md py-2 px-3"
+                            placeholder="Add a comment..."></textarea>
+                    </div>
+                    <div class="mt-3 flex justify-end">
+                        <button type="submit"
+                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none">Post
+                            Comment</button>
+                    </div>
+                </form>
+            </div>
+            <% } %>
+    </div>
+
+    <!-- Admin/Staff Controls -->
+    <% if (['admin', 'staff' , 'hod' ].includes(user.role)) { %>
+        <div class="mt-6 bg-white shadow sm:rounded-lg p-6">
+            <h4 class="text-md font-bold mb-4">Actions</h4>
+            <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-8">
+
+                <!-- Update Status -->
+                <form action="/suggestions/update-status" method="POST" class="w-full max-w-xs">
+                    <input type="hidden" name="suggestion_id" value="<%= suggestion.id %>">
+                    <label class="block text-sm font-medium text-gray-700">Update Status</label>
+                    <div class="mt-1 flex rounded-md shadow-sm">
+                        <select name="status"
+                            class="flex-1 block w-full min-w-0 rounded-none rounded-l-md sm:text-sm border-gray-300 py-2 pl-3 pr-10">
+                            <option>Submitted</option>
+                            <option>Under Review</option>
+                            <option>In Progress</option>
+                            <option>Implemented</option>
+                            <option>Rejected</option>
+                        </select>
+                        <button type="submit"
+                            class="inline-flex items-center px-4 py-2 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-700 text-sm font-medium hover:bg-gray-100 hover:text-indigo-600 transition-colors">Update</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+        <% } %>
+            </div>
+
+            <%- include('partials/footer') %>

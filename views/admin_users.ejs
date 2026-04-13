@@ -1,0 +1,271 @@
+<%- include('partials/header') %>
+
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="mb-8 bg-white shadow sm:rounded-lg p-6">
+            <h3 class="text-lg font-medium leading-6 text-gray-900 mb-4">Bulk Student Upload</h3>
+            <form action="/admin/bulk-upload" method="POST" enctype="multipart/form-data"
+                class="flex items-end space-x-4">
+                <div class="w-full">
+                    <label class="block text-sm font-medium text-gray-700">Upload CSV</label>
+                    <input type="file" name="csv_file" accept=".csv"
+                        class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+                        required>
+                </div>
+                <button type="submit"
+                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">Upload</button>
+                <a href="/templates/user_upload_template.csv" download
+                    class="ml-4 text-sm text-indigo-600 hover:text-indigo-900 underline">Download Template</a>
+            </form>
+        </div>
+
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Manage Users</h2>
+        <div class="shadow border-b border-gray-200 sm:rounded-lg overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name/Email</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    <% users.forEach(function(u) { %>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">
+                                    <%= u.name %>
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    <%= u.email %>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                    <%= u.role %>
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                    <%= u.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>">
+                                    <%= u.status %>
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                <div class="flex items-center space-x-2">
+                                    <!-- Edit Button -->
+                                    <button onclick="openEditModal(this)" data-id="<%= u.id %>"
+                                        data-name="<%= u.name %>" data-department="<%= u.department || '' %>"
+                                        data-year="<%= u.year || '' %>" data-role="<%= u.role %>"
+                                        class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 px-3 py-1 rounded text-xs">Edit</button>
+
+                                    <!-- Permissions Button (All Users) -->
+                                    <button onclick="openPermissionModal('<%= u.id %>', '<%= u.name %>')"
+                                        class="text-purple-600 hover:text-purple-900 bg-purple-50 px-3 py-1 rounded text-xs">Perms</button>
+
+                                    <!-- Reset Password -->
+                                    <form action="/admin/reset-user-password" method="POST"
+                                        onsubmit="return confirm('Are you sure? This will generate a new password and email it to the user.');"
+                                        class="inline">
+                                        <input type="hidden" name="user_id" value="<%= u.id %>">
+                                        <button type="submit"
+                                            class="text-orange-600 hover:text-orange-900 bg-orange-50 px-3 py-1 rounded text-xs">Reset
+                                            Pass</button>
+                                    </form>
+
+                                    <!-- Block/Unblock -->
+                                    <% if (u.status==='active' ) { %>
+                                        <form action="/admin/users/block" method="POST"
+                                            onsubmit="return confirm('Block this user?');" class="inline">
+                                            <input type="hidden" name="user_id" value="<%= u.id %>">
+                                            <button type="submit"
+                                                class="text-red-600 hover:text-red-900 bg-red-50 px-3 py-1 rounded text-xs">Block</button>
+                                        </form>
+                                        <% } else { %>
+                                            <form action="/admin/users/unblock" method="POST" class="inline">
+                                                <input type="hidden" name="user_id" value="<%= u.id %>">
+                                                <button type="submit"
+                                                    class="text-green-600 hover:text-green-900 bg-green-50 px-3 py-1 rounded text-xs">Unblock</button>
+                                            </form>
+                                            <% } %>
+
+                                                <!-- Delete -->
+                                                <% if (u.role !=='admin' ) { %>
+                                                    <form action="/admin/users/delete" method="POST"
+                                                        onsubmit="return confirm('Permanently delete this user and all their data?');"
+                                                        class="inline">
+                                                        <input type="hidden" name="user_id" value="<%= u.id %>">
+                                                        <button type="submit"
+                                                            class="text-gray-600 hover:text-gray-900 text-xs">Delete</button>
+                                                    </form>
+                                                    <% } %>
+                                </div>
+                            </td>
+                        </tr>
+                        <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editUserModal" class="fixed z-10 inset-0 overflow-y-auto hidden" aria-labelledby="modal-title"
+        role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div
+                class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <form action="/admin/users/update-details" method="POST">
+                    <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">Edit User Details</h3>
+                        <div class="mt-4 grid grid-cols-1 gap-y-4">
+                            <input type="hidden" name="user_id" id="edit_user_id">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Name</label>
+                                <input type="text" name="name" id="edit_name" required
+                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm py-2 px-3">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Department</label>
+                                <select name="department" id="edit_dept"
+                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm py-2 pl-3 pr-10">
+                                    <option value="">Select Department</option>
+                                    <% departments.forEach(function(d) { %>
+                                        <option value="<%= d.name %>">
+                                            <%= d.name %>
+                                        </option>
+                                        <% }); %>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Year</label>
+                                <input type="number" name="year" id="edit_year"
+                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm py-2 px-3">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Role</label>
+                                <select name="role" id="edit_role"
+                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm py-2 pl-3 pr-10">
+                                    <option value="guest">Guest</option>
+                                    <option value="student">Student</option>
+                                    <option value="staff">Staff</option>
+                                    <option value="hod">HOD</option>
+                                    <option value="faculty">Faculty</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                        <button type="submit"
+                            class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm">Save
+                            Changes</button>
+                        <button type="button" onclick="closeEditModal()"
+                            class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Permissions Modal -->
+    <div id="permModal" class="fixed z-10 inset-0 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+            <div
+                class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <form action="/admin/users/permissions" method="POST">
+                    <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Manage Permissions: <span
+                                id="perm_user_name"></span></h3>
+                        <input type="hidden" name="user_id" id="perm_user_id">
+
+                        <div class="mt-4 max-h-60 overflow-y-auto">
+                            <h4 class="font-bold text-sm text-gray-700 mb-2">Departments</h4>
+                            <div class="grid grid-cols-2 gap-2 mb-4">
+                                <% departments.forEach(d=> { %>
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="department:<%= d.name %>"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            <%= d.name %>
+                                        </span>
+                                    </label>
+                                    <% }); %>
+                            </div>
+
+                            <h4 class="font-bold text-sm text-gray-700 mb-2">Complaint Categories</h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                <% categories.forEach(c=> { %>
+                                    <label class="inline-flex items-center text-sm">
+                                        <input type="checkbox" name="permissions[]" value="category:<%= c.name %>"
+                                            class="perm-checkbox form-checkbox h-4 w-4 text-indigo-600">
+                                        <span class="ml-2 text-gray-700">
+                                            <%= c.name %>
+                                        </span>
+                                    </label>
+                                    <% }); %>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                        <button type="submit"
+                            class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm">Save
+                            Permissions</button>
+                        <button type="button" onclick="closePermModal()"
+                            class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const userPermissionsMap = <%- userPermissions || '{}' %>;
+
+        function openEditModal(btn) {
+            const id = btn.dataset.id;
+            const name = btn.dataset.name;
+            const dept = btn.dataset.department;
+            const year = btn.dataset.year;
+            const role = btn.dataset.role;
+
+            document.getElementById('edit_user_id').value = id;
+            document.getElementById('edit_name').value = name;
+            document.getElementById('edit_dept').value = dept;
+            document.getElementById('edit_year').value = year;
+            document.getElementById('edit_role').value = role;
+            document.getElementById('editUserModal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editUserModal').classList.add('hidden');
+        }
+
+        function openPermissionModal(userId, userName) {
+            document.getElementById('perm_user_id').value = userId;
+            document.getElementById('perm_user_name').innerText = userName;
+
+            // Clear all checkboxes
+            document.querySelectorAll('.perm-checkbox').forEach(cb => cb.checked = false);
+
+            // Check existing permissions
+            const perms = userPermissionsMap[userId] || [];
+            perms.forEach(p => {
+                const cb = document.querySelector(`.perm-checkbox[value="${p}"]`);
+                if (cb) cb.checked = true;
+            });
+
+            document.getElementById('permModal').classList.remove('hidden');
+        }
+
+        function closePermModal() {
+            document.getElementById('permModal').classList.add('hidden');
+        }
+    </script>
+
+    <%- include('partials/footer') %>

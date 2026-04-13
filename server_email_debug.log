@@ -1,0 +1,18 @@
+
+> pccoe-cms@1.0.0 start
+> node server.js
+
+Server running on http://localhost:3000
+Connected to the SQLite database.
+[Email Debug] Attempting to send email to manirajthakur9@gmail.com...
+[Email Debug] Configuring SMTP: Host=smtp.gmail.com, Port=587, User=maniraj.thakur24@pccoepune.org, Secure=false
+[Email Debug] FAILED to send email.
+Error Details: Error: connect ETIMEDOUT 74.125.68.109:587
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16) {
+  errno: -60,
+  code: 'ESOCKET',
+  syscall: 'connect',
+  address: '74.125.68.109',
+  port: 587,
+  command: 'CONN'
+}

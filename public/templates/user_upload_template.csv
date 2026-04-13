@@ -1,0 +1,4 @@
+roll_no,name,email,department,year,role
+TEIT101,John Doe,john.doe@pccoe.edu.in,IT,TE,student
+BECOMP202,Jane Smith,jane.smith@pccoe.edu.in,Computer,BE,student
+STF001,Prof. Staff,staff@pccoe.edu.in,IT,N/A,staff

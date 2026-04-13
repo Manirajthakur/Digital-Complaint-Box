@@ -1,0 +1,15 @@
+
+> pccoe-cms@1.0.0 start
+> node server.js
+
+Server running on http://localhost:3000
+Connected to the SQLite database.
+Email Error: Error: connect ETIMEDOUT 74.125.68.108:587
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16) {
+  errno: -60,
+  code: 'ESOCKET',
+  syscall: 'connect',
+  address: '74.125.68.108',
+  port: 587,
+  command: 'CONN'
+}

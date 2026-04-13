@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Manage Departments</h2>
+            <p class="text-gray-500">Add or remove departments available in the system.</p>
+        </div>
+
+        <!-- Add Department Form -->
+        <div class="bg-white shadow sm:rounded-lg mb-6">
+            <div class="px-4 py-5 sm:p-6">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Add New Department</h3>
+                <form action="/admin/departments/add" method="POST" class="mt-5 sm:flex sm:items-center">
+                    <div class="w-full sm:max-w-xs">
+                        <label for="name" class="sr-only">Department Name</label>
+                        <input type="text" name="name" id="name" required
+                            class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md"
+                            placeholder="e.g. Chemical Engineering">
+                    </div>
+                    <button type="submit"
+                        class="mt-3 w-full inline-flex items-center justify-center px-4 py-2 border border-transparent shadow-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                        Add Department
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Departments List -->
+        <div class="bg-white shadow overflow-hidden sm:rounded-md">
+            <ul role="list" class="divide-y divide-gray-200">
+                <% departments.forEach(function(d) { %>
+                    <li class="px-4 py-4 flex items-center justify-between sm:px-6 hover:bg-gray-50">
+                        <div class="text-sm font-medium text-gray-900">
+                            <%= d.name %>
+                        </div>
+                        <form action="/admin/departments/delete" method="POST"
+                            onsubmit="return confirm('Delete this department?');">
+                            <input type="hidden" name="id" value="<%= d.id %>">
+                            <button type="submit" class="text-red-600 hover:text-red-900 text-sm">Delete</button>
+                        </form>
+                    </li>
+                    <% }); %>
+                        <% if (departments.length===0) { %>
+                            <li class="px-4 py-4 text-center text-gray-500">No departments found.</li>
+                            <% } %>
+            </ul>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
